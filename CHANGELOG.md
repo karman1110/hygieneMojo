@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Fixed
 
+- `GitignoreValidator` (`HM-GOV-003`) accepts configured required patterns with leading `/` or `./` when the `.gitignore` entry omits the prefix.
 - `DependencyVersionPinningValidator` (`HM-DEP-003`) also finds `spring-boot-starter-test`, Testcontainers, REST Assured and Awaitility outside the `test` scope. H2 with the scope `runtime` is no longer reported.
 - `FileExistenceValidator` (`HM-GOV-001`) accepts `README.adoc`.
 

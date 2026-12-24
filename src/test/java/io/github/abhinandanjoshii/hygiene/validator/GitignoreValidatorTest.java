@@ -103,4 +103,15 @@ class GitignoreValidatorTest {
             assertThat(f.message()).contains("*.tfstate");
         });
     }
+
+    @Test
+    void customRequiredPatternWithLeadingPrefixesIsAccepted() throws Exception {
+        write(root, ".gitignore", COMPLETE);
+        HygieneConfiguration cfg = new HygieneConfiguration();
+        cfg.setAdditionalRequiredGitignorePatterns(List.of("/build/", "./build/"));
+
+        write(root, ".gitignore", COMPLETE + "\nbuild/\n");
+
+        assertThat(validator.validate(context(root, cfg))).isEmpty();
+    }
 }

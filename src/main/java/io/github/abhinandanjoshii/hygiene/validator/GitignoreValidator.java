@@ -80,7 +80,7 @@ public final class GitignoreValidator implements HygieneValidator {
 
         for (String pattern : context.getConfiguration()
                 .getAdditionalRequiredGitignorePatterns()) {
-            if (!activeEntries.contains(pattern)) {
+            if (!activeEntries.contains(normalizeActiveEntry(pattern))) {
                 findings.add(Finding.of(
                         Severity.WARNING,
                         getClass().getSimpleName(),
@@ -98,10 +98,15 @@ public final class GitignoreValidator implements HygieneValidator {
         for (String raw : lines) {
             String trimmed = raw.trim();
             if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
-            if (trimmed.startsWith("./")) trimmed = trimmed.substring(2);
-            if (trimmed.startsWith("/"))  trimmed = trimmed.substring(1);
-            entries.add(trimmed);
+            entries.add(normalizeActiveEntry(trimmed));
         }
         return entries;
+    }
+
+    private static String normalizeActiveEntry(String entry) {
+        String normalized = entry.trim();
+        if (normalized.startsWith("./")) normalized = normalized.substring(2);
+        if (normalized.startsWith("/")) normalized = normalized.substring(1);
+        return normalized;
     }
 }
